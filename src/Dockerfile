@@ -8,4 +8,4 @@ RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/configure-ipfs.sh
 
 # Override the default entrypoint to use our wrapper script
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-CMD ["daemon","--migrate=true","--agent-version-suffix=docker"]
+CMD ["daemon","--migrate=true","--agent-version-suffix=docker","--enable-gc"]

@@ -62,4 +62,7 @@ configure-ipfs.sh &
 
 find /container-init.d -maxdepth 1 -type f -iname '*.sh' -print0 | sort -z | xargs -n 1 -0 -r container_init_run
 
-exec ipfs "$@"
+# EXTRA_OPTS lets users append daemon flags from the Dappnode UI (Config tab).
+# Left unquoted on purpose so multiple flags are split into separate arguments.
+# shellcheck disable=SC2086
+exec ipfs "$@" ${EXTRA_OPTS}
